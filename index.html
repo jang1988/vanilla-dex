@@ -1,0 +1,127 @@
+<!doctype html>
+<html
+	lang="ru"
+	class=""
+>
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0"
+		/>
+		<title>Vanilla Dex</title>
+		<script
+			type="module"
+			src="/src/main.js"
+		></script>
+		<link
+			rel="preconnect"
+			href="https://raw.githubusercontent.com"
+		/>
+		<link
+			rel="preconnect"
+			href="https://pokeapi.co"
+		/>
+	</head>
+	<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+		<header
+			class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur border-b border-gray-200 dark:border-gray-800 px-4 py-3"
+		>
+			<div class="max-w-6xl mx-auto flex items-center gap-3 flex-wrap">
+				<h1 class="text-xl font-black mr-2">Pokédex</h1>
+				<input
+					id="search"
+					type="text"
+					placeholder="Поиск по имени..."
+					class="border rounded-xl px-3 py-1.5 text-sm flex-1 min-w-[140px] bg-transparent"
+				/>
+				<select
+					id="typeFilter"
+					class="border rounded-xl px-3 py-1.5 text-sm bg-transparent"
+				>
+					<option value="">Все типы</option>
+					<option value="fire">🔥 fire</option>
+					<option value="water">💧 water</option>
+					<option value="grass">🌿 grass</option>
+					<option value="electric">⚡ electric</option>
+					<option value="poison">☠️ poison</option>
+					<option value="psychic">🔮 psychic</option>
+					<option value="bug">🐛 bug</option>
+					<option value="rock">🪨 rock</option>
+					<option value="ghost">👻 ghost</option>
+					<option value="dragon">🐉 dragon</option>
+					<option value="dark">🌑 dark</option>
+					<option value="steel">⚙️ steel</option>
+					<option value="fairy">🧚 fairy</option>
+					<option value="normal">⭕ normal</option>
+					<option value="fighting">🥊 fighting</option>
+					<option value="flying">🦅 flying</option>
+					<option value="ice">❄️ ice</option>
+					<option value="ground">🏔️ ground</option>
+				</select>
+				<!-- Reset filters button
+ -->
+				<button
+					id="resetFilters"
+					title="Сбросить фильтры"
+					class="text-lg px-2 opacity-50 hover:opacity-100 transition-opacity"
+				>
+					✕
+				</button>
+				<button
+					id="themeToggle"
+					class="text-xl px-2"
+				>
+					🌙
+				</button>
+			</div>
+		</header>
+
+		<main class="max-w-6xl mx-auto px-4 py-6">
+			<div class="tabs mb-6">
+				<button
+					id="tabAll"
+					class="tab-btn tab-active"
+				>
+					🎮 Все покемоны
+				</button>
+				<button
+					id="tabFav"
+					class="tab-btn"
+				>
+					♥ Избранное
+					<span class="tab-count"></span>
+				</button>
+			</div>
+
+			<div id="tabAllPanel">
+				<div
+					id="gallery"
+					class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
+				></div>
+			</div>
+
+			<div
+				id="tabFavPanel"
+				class="hidden"
+			>
+				<div
+					id="favGallery"
+					class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
+				></div>
+			</div>
+		</main>
+
+		<!-- Modal: closeModal живёт ВНЕ modalContent, чтобы не теряться при innerHTML -->
+		<div
+			id="modal"
+			class="hidden"
+		>
+			<div
+				style="position: relative"
+				id="modalContent"
+			></div>
+			<button id="closeModal">✕</button>
+		</div>
+	</body>
+</html>
